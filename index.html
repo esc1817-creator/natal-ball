@@ -3,155 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Натальный Шар</title>
+    <title>Натальный Шар & Таро</title>
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
-            background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+            background: radial-gradient(circle at center, #0f0c29 0%, #302b63 50%, #24243e 100%);
             color: white;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start; /* Изменено для скролла */
             min-height: 100vh;
             margin: 0;
-            overflow: hidden;
+            padding-bottom: 80px; /* Место для нижнего меню */
+            overflow-x: hidden;
             text-align: center;
-        }
-
-        /* --- ЭКРАН ВВОДА ДАТЫ --- */
-        #setup-screen {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding: 20px;
-            width: 100%;
-            max-width: 320px;
+            -webkit-tap-highlight-color: transparent;
             box-sizing: border-box;
         }
 
-        input[type="date"] {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid #6a0dad;
-            color: white;
-            padding: 15px;
-            border-radius: 12px;
-            font-size: 18px;
-            text-align: center;
-            width: 100%;
-            outline: none;
-            color-scheme: dark; /* Темный календарь для мобилок */
+        /* --- ВВОД ДАННЫХ --- */
+        #setup-screen { 
+            display: flex; flex-direction: column; justify-content: center;
+            height: 100vh; width: 100%; max-width: 320px; padding: 20px; box-sizing: border-box; 
+            position: absolute; top: 0; z-index: 100; background: #1a1a2e;
         }
-
-        .save-btn {
-            background: linear-gradient(45deg, #6a0dad, #9b30ff);
-            border: none;
-            color: white;
-            padding: 15px;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(106, 13, 173, 0.4);
-        }
-
-        /* --- ЭКРАН ИГРЫ --- */
-        #game-screen { display: none; flex-direction: column; align-items: center; width: 100%; }
-
-        .profile-card {
-            background: rgba(255,255,255,0.05);
-            padding: 10px 20px;
-            border-radius: 20px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(255,255,255,0.1);
-            font-size: 14px;
-            color: #dcdcdc;
-        }
-
-        .profile-card span { color: #e0b0ff; font-weight: bold; }
-
-        .ball {
-            width: 280px;
-            height: 280px;
-            background: radial-gradient(circle at 35% 35%, #4b0082, #000);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 50px rgba(75, 0, 130, 0.5), inset 0 0 20px rgba(0,0,0,0.8);
-            position: relative;
-            cursor: pointer;
-            border: 1px solid #333;
-        }
-
-        /* Внутреннее окно с треугольником (классика 8-ball) */
-        .window {
-            width: 140px;
-            height: 140px;
-            background: radial-gradient(circle at 50% 50%, #1a0033, #000);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 0 15px #000;
-            border: 2px solid #330066;
-        }
-
-        .answer {
-            color: #bfaaff;
-            font-size: 17px;
-            text-align: center;
-            padding: 10px;
-            font-weight: 500;
-            opacity: 0;
-            transition: opacity 0.8s ease-in-out;
-            text-shadow: 0 0 10px rgba(191, 170, 255, 0.5);
-            line-height: 1.4;
-        }
-
-        .reset-link {
-            margin-top: 30px;
-            color: #555;
-            text-decoration: underline;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .shake { animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both; }
         
-        @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-            40%, 60% { transform: translate3d(4px, 0, 0); }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { font-size: 13px; color: #aaa; margin-left: 5px; display: block; margin-bottom: 5px;}
+        
+        input[type="date"], input[type="time"] {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #9932cc;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+            color-scheme: dark;
+            outline: none;
         }
+        input:disabled { opacity: 0.3; border-color: #555; }
+
+        .checkbox-container { display: flex; align-items: center; margin-bottom: 20px; cursor: pointer; }
+        .custom-checkbox {
+            width: 20px; height: 20px; border: 2px solid #9932cc; border-radius: 6px;
+            margin-right: 10px; display: flex; align-items: center; justify-content: center;
+        }
+        #unknownTime { display: none; }
+        #unknownTime:checked + .checkbox-container .custom-checkbox { background: #9932cc; }
+        #unknownTime:checked + .checkbox-container .custom-checkbox::after { content: '✔'; font-size: 14px; }
+
+        .btn {
+            background: linear-gradient(45deg, #9932cc, #ff00cc);
+            border: none; color: white; padding: 15px; border-radius: 25px;
+            font-size: 16px; font-weight: bold; cursor: pointer; width: 100%;
+            box-shadow: 0 4px 15px rgba(153, 50, 204, 0.4);
+        }
+
+        /* --- ОБЩИЕ ЭЛЕМЕНТЫ --- */
+        .main-content { display: none; width: 100%; max-width: 400px; flex-direction: column; align-items: center; padding-top: 20px; }
+        
+        .natal-card {
+            background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(153, 50, 204, 0.3);
+            border-radius: 15px; padding: 10px 5px; display: flex; justify-content: space-around;
+            width: 90%; margin-bottom: 15px; backdrop-filter: blur(5px);
+        }
+        .planet-box { display: flex; flex-direction: column; align-items: center; flex: 1; }
+        .planet-icon { font-size: 18px; }
+        .planet-name { font-size: 9px; color: #aaa; text-transform: uppercase; }
+        .zodiac-sign { font-size: 13px; font-weight: bold; color: #e0b0ff; white-space: nowrap;}
+
+        /* --- ВКЛАДКА 1: ШАР --- */
+        #ball-tab { display: none; width: 100%; flex-direction: column; align-items: center; }
+        
+        .categories { display: flex; gap: 8px; overflow-x: auto; width: 95%; padding-bottom: 5px; margin-bottom: 10px; }
+        .categories::-webkit-scrollbar { display: none; }
+        .cat-btn {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 14px; border-radius: 20px; font-size: 13px; color: #ddd; white-space: nowrap;
+        }
+        .cat-btn.active { background: #9932cc; border-color: #ff00cc; color: white; }
+
+        .ball-container { position: relative; width: 260px; height: 260px; margin: 10px 0; }
+        .ball {
+            width: 100%; height: 100%; background: radial-gradient(circle at 35% 35%, #4b0082, #000);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 40px rgba(75, 0, 130, 0.5); cursor: pointer; border: 1px solid #444;
+        }
+        .window {
+            width: 130px; height: 130px; background: radial-gradient(circle at 50% 50%, #200040, #000);
+            border-radius: 50%; border: 3px solid #5a1e96; display: flex; align-items: center; justify-content: center;
+        }
+        .answer {
+            color: #e0b0ff; font-size: 15px; padding: 5px; font-weight: 600;
+            opacity: 0; transition: opacity 0.5s; text-shadow: 0 0 10px #e0b0ff;
+        }
+
+        /* --- ВКЛАДКА 2: ТАРО --- */
+        #tarot-tab { display: none; width: 100%; flex-direction: column; align-items: center; }
+        
+        .tarot-scene { width: 220px; height: 340px; perspective: 600px; margin: 20px 0; cursor: pointer; }
+        .card {
+            width: 100%; height: 100%; position: relative; transition: transform 0.8s;
+            transform-style: preserve-3d; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .card.is-flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border-radius: 15px; border: 2px solid #bfaaff;
+        }
+        .card-front {
+            background: linear-gradient(135deg, #2a0845 0%, #6441A5 100%);
+            /* Узор рубашки */
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 10px, transparent 10px, transparent 20px);
+        }
+        .card-back {
+            background: #1a0b2e; transform: rotateY(180deg); padding: 10px; box-sizing: border-box;
+            border: 2px solid #ffd700;
+        }
+        .card-icon { font-size: 80px; margin-bottom: 20px; }
+        .card-title { font-size: 20px; font-weight: bold; color: #ffd700; margin-bottom: 10px; text-transform: uppercase; }
+        .card-desc { font-size: 14px; color: #ddd; line-height: 1.4; }
+
+        /* --- НИЖНЕЕ МЕНЮ --- */
+        .bottom-nav {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 350px; height: 60px;
+            background: rgba(20, 20, 30, 0.9); backdrop-filter: blur(10px);
+            border-radius: 30px; display: flex; justify-content: space-around; align-items: center;
+            border: 1px solid rgba(255,255,255,0.1); z-index: 50;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .nav-item {
+            color: #888; font-size: 12px; display: flex; flex-direction: column; align-items: center;
+            cursor: pointer; transition: 0.2s; width: 50%;
+        }
+        .nav-icon { font-size: 24px; margin-bottom: 2px; }
+        .nav-item.active { color: #e0b0ff; transform: scale(1.1); }
+
+        #share-btn {
+            background: #2ea6ff; color: white; border: none; padding: 12px 24px;
+            border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer;
+            display: none; align-items: center; gap: 8px; margin-top: 15px;
+            animation: fadeIn 0.5s;
+        }
+        .reset-link { margin-top: 25px; font-size: 12px; color: #555; text-decoration: underline; cursor: pointer; }
+
+        @keyframes shake { 0% {transform: translate(1px, 1px) rotate(0deg);} 100% {transform: translate(0, 0) rotate(0);} }
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
     </style>
 </head>
 <body>
 
     <div id="setup-screen">
-        <h2>Настройка профиля</h2>
-        <p style="color: #aaa; font-size: 14px;">Введите дату рождения для построения персональной карты прогнозов.</p>
-        <input type="date" id="birthDate">
-        <button class="save-btn" onclick="saveProfile()">Создать карту</button>
+        <h2>✨ Профиль ✨</h2>
+        <div class="input-group">
+            <label>Дата рождения</label>
+            <input type="date" id="birthDate">
+        </div>
+        <div class="input-group">
+            <label>Время рождения</label>
+            <input type="time" id="birthTime" value="12:00">
+        </div>
+        <input type="checkbox" id="unknownTime" onchange="toggleTimeInput()">
+        <label for="unknownTime" class="checkbox-container">
+            <div class="custom-checkbox"></div>
+            <span style="font-size: 14px; color: #ddd;">Не знаю время</span>
+        </label>
+        <button class="btn" onclick="saveProfile()">Войти в астрал</button>
     </div>
 
-    <div id="game-screen">
-        <div class="profile-card" id="profileInfo">
-            Загрузка...
-        </div>
+    <div class="main-content" id="main-app">
         
-        <div class="ball" id="magicBall" onclick="askUniverse()">
-            <div class="window">
-                <div class="answer" id="answerText">Концентрация...</div>
+        <div class="natal-card">
+            <div class="planet-box"><div class="planet-icon">☀️</div><div class="planet-name">Солнце</div><div class="zodiac-sign" id="sunSign">-</div></div>
+            <div class="planet-box"><div class="planet-icon">⬆️</div><div class="planet-name">Асцендент</div><div class="zodiac-sign" id="ascSign">-</div></div>
+            <div class="planet-box"><div class="planet-icon">🌙</div><div class="planet-name">Луна</div><div class="zodiac-sign" id="moonSign">-</div></div>
+        </div>
+
+        <div id="ball-tab">
+            <div class="categories">
+                <div class="cat-btn active" onclick="setCategory('general', this)">🔮 Судьба</div>
+                <div class="cat-btn" onclick="setCategory('love', this)">💘 Любовь</div>
+                <div class="cat-btn" onclick="setCategory('money', this)">💸 Деньги</div>
+                <div class="cat-btn" onclick="setCategory('work', this)">💼 Работа</div>
+                <div class="cat-btn" onclick="setCategory('dumb', this)">🤪 Хрень</div>
             </div>
+
+            <div class="ball-container" onclick="askBall()">
+                <div class="ball" id="magicBall">
+                    <div class="window"><div class="answer" id="answerText">Коснись<br>шара</div></div>
+                </div>
+            </div>
+            <div style="font-size:12px; color:#666; margin-top:5px">Тапни чтобы узнать ответ</div>
         </div>
 
-        <div style="margin-top: 20px; font-size: 13px; color: #666;">
-            Нажмите на шар для ответа
+        <div id="tarot-tab">
+            <div style="font-size:16px; margin-bottom:10px; color:#e0b0ff;">🃏 Карта Дня</div>
+            <div class="tarot-scene" onclick="flipCard()">
+                <div class="card" id="tarotCard">
+                    <div class="card-face card-front">
+                        <div style="font-size:40px;">🔮</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="card-icon" id="cardIcon">🤡</div>
+                        <div class="card-title" id="cardTitle">Шут</div>
+                        <div class="card-desc" id="cardDesc">Новое начало, спонтанность, шаг в неизвестность.</div>
+                    </div>
+                </div>
+            </div>
+            <div style="font-size:12px; color:#666;">Нажми на карту</div>
         </div>
 
-        <div class="reset-link" onclick="resetProfile()">Сбросить дату рождения</div>
+        <button id="share-btn" onclick="shareResult()">📢 Поделиться</button>
+
+        <div class="reset-link" onclick="resetApp()">Сброс настроек</div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav" style="display:none;">
+        <div class="nav-item active" onclick="switchTab('ball', this)">
+            <div class="nav-icon">🎱</div>
+            <div>Шар</div>
+        </div>
+        <div class="nav-item" onclick="switchTab('tarot', this)">
+            <div class="nav-icon">🃏</div>
+            <div>Карта дня</div>
+        </div>
     </div>
 
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -159,107 +240,201 @@
         window.Telegram.WebApp.ready();
         window.Telegram.WebApp.expand();
 
-        // Магические ответы
-        const answers = [
-            "Звезды говорят: Да", "Вселенная одобряет", "Энергия благоприятна", "Безусловно",
-            "Сейчас не время", "Меркурий против", "Нужно подождать", "Туманное будущее",
-            "Категорически нет", "Риск слишком велик", "Подумай дважды", "Звезды молчат",
-            "Ответ внутри тебя", "Влияние Луны сильно", "Действуй смело"
+        // 🔥 ССЫЛКА НА БОТА 🔥
+        const YOUR_BOT_LINK = 'https://t.me/ZodiacNatalBall_bot'; 
+
+        // --- ДАННЫЕ ---
+        const signs = ["Козерог", "Водолей", "Рыбы", "Овен", "Телец", "Близнецы", "Рак", "Лев", "Дева", "Весы", "Скорпион", "Стрелец", "Козерог"];
+        const answersDB = {
+            general: ["Да, конечно.", "Звезды говорят нет.", "Подумай еще.", "Всё получится.", "Рискни.", "Не сегодня.", "Жди знака.", "Инфа 100%."],
+            love: ["Сердце подскажет.", "Забудь его.", "Венера одобряет.", "Френдзона.", "Скоро встретишь.", "Это судьба.", "Сложно всё."],
+            money: ["К деньгам.", "Экономь.", "Жди прибыль.", "Купи лотерейный.", "Работай больше.", "Долги уйдут."],
+            work: ["Повышение близко.", "Отдохни.", "Напрягись.", "Успех в проекте.", "Коллеги помогут."],
+            dumb: ["404: Not Found.", "Ты серьезно?", "Мяу.", "Спроси маму.", "Погугли.", "Ой, всё."]
+        };
+        const tarotDeck = [
+            {n:"Шут", i:"🤡", d:"Новое начало, невинность, спонтанность, свободный дух."},
+            {n:"Маг", i:"🧙‍♂️", d:"Сила воли, желание, созидание, проявление."},
+            {n:"Жрица", i:"📜", d:"Интуиция, подсознание, внутренний голос, тайна."},
+            {n:"Императрица", i:"👸", d:"Плодородие, женственность, красота, природа."},
+            {n:"Император", i:"👑", d:"Власть, структура, контроль, отцовство."},
+            {n:"Влюбленные", i:"💞", d:"Любовь, гармония, отношения, выбор ценностей."},
+            {n:"Колесница", i:"🎠", d:"Контроль, воля, успех, действие, решимость."},
+            {n:"Сила", i:"🦁", d:"Сила, мужество, терпение, контроль, сострадание."},
+            {n:"Отшельник", i:"🔦", d:"Поиск души, одиночество, внутреннее руководство."},
+            {n:"Колесо", i:"🎡", d:"Удача, карма, жизненные циклы, судьба, переломный момент."},
+            {n:"Справедливость", i:"⚖️", d:"Справедливость, правда, причина и следствие, закон."},
+            {n:"Повешенный", i:"🙃", d:"Пауза, сдача, отпускание, новые перспективы."},
+            {n:"Смерть", i:"💀", d:"Конец, начало, изменение, трансформация, переход."},
+            {n:"Умеренность", i:"🥛", d:"Баланс, умеренность, терпение, цель, смысл."},
+            {n:"Дьявол", i:"😈", d:"Тень, привязанность, зависимость, сексуальность, материализм."},
+            {n:"Башня", i:"🏰", d:"Внезапное изменение, потрясение, хаос, откровение."},
+            {n:"Звезда", i:"🌟", d:"Надежда, вера, цель, обновление, духовность."},
+            {n:"Луна", i:"🌙", d:"Иллюзия, страх, беспокойство, подсознание, интуиция."},
+            {n:"Солнце", i:"🌞", d:"Позитив, веселье, тепло, успех, жизненная сила."},
+            {n:"Суд", i:"🎺", d:"Суд, возрождение, внутренний зов, прощение."},
+            {n:"Мир", i:"🌍", d:"Завершение, интеграция, свершение, путешествие."}
         ];
 
-        // 1. Проверяем сохранение при старте
-        const storedDate = localStorage.getItem('birthDate');
-        if (storedDate) {
-            initGame(storedDate);
+        let profile = { sun: '', asc: '', moon: '' };
+        let currentTab = 'ball'; // ball или tarot
+        let currentCategory = 'general';
+        let currentAnswer = '';
+        let currentCard = null;
+
+        // --- ИНИЦИАЛИЗАЦИЯ ---
+        const savedData = localStorage.getItem('natalDataUltimate');
+        if (savedData) initApp(JSON.parse(savedData));
+
+        function toggleTimeInput() {
+            const cb = document.getElementById('unknownTime');
+            document.getElementById('birthTime').disabled = cb.checked;
         }
 
         function saveProfile() {
-            const dateInput = document.getElementById('birthDate').value;
-            if (!dateInput) {
-                window.Telegram.WebApp.showAlert("Пожалуйста, выберите дату рождения");
-                return;
-            }
-            localStorage.setItem('birthDate', dateInput);
-            initGame(dateInput);
-        }
-
-        function initGame(dateString) {
-            // Скрываем ввод, показываем игру
-            document.getElementById('setup-screen').style.display = 'none';
-            document.getElementById('game-screen').style.display = 'flex';
-
-            const date = new Date(dateString);
-            const sign = getZodiacSign(date.getDate(), date.getMonth() + 1);
-            const lifePath = calculateLifePath(dateString);
-
-            // Выводим инфо пользователю
-            document.getElementById('profileInfo').innerHTML = 
-                `Знак: <span>${sign}</span> | Число судьбы: <span>${lifePath}</span>`;
+            const d = document.getElementById('birthDate').value;
+            const t = document.getElementById('birthTime').value;
+            const u = document.getElementById('unknownTime').checked;
+            if (!d) return window.Telegram.WebApp.showAlert("Нужна дата!");
+            if (!u && !t) return window.Telegram.WebApp.showAlert("Нужно время!");
             
-            // Сохраняем глобально для формулы
-            window.userParams = { lifePath, sign }; 
+            const data = { date: d, time: t, unknown: u };
+            localStorage.setItem('natalDataUltimate', JSON.stringify(data));
+            initApp(data);
         }
 
-        function resetProfile() {
-            localStorage.removeItem('birthDate');
-            location.reload();
-        }
+        function initApp(data) {
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'flex';
+            document.getElementById('bottomNav').style.display = 'flex';
+            
+            // Расчет натальной карты
+            const date = new Date(data.date);
+            const day = date.getDate();
+            const month = date.getMonth() + 1;
+            
+            // Солнце
+            const last_day = [0, 19, 18, 20, 19, 20, 20, 22, 22, 22, 22, 21, 21, 19];
+            let sIdx = (day > last_day[month]) ? month + 1 : month;
+            if (sIdx > 12) sIdx = 1;
+            
+            // Луна (условно)
+            let mIdx = (sIdx + Math.floor(day / 2.5)) % 12; 
+            if (mIdx === 0) mIdx = 12;
 
-        // --- ЛОГИКА АСТРОЛОГИИ ---
-        
-        function getZodiacSign(day, month) {
-            const zodiac = ["", "Козерог", "Водолей", "Рыбы", "Овен", "Телец", "Близнецы", "Рак", "Лев", "Дева", "Весы", "Скорпион", "Стрелец", "Козерог"];
-            const last_day = ["", 19, 18, 20, 19, 20, 20, 22, 22, 22, 22, 21, 21, 19];
-            return (day > last_day[month]) ? zodiac[month + 1] : zodiac[month];
-        }
-
-        function calculateLifePath(dateString) {
-            // Простая нумерология: складываем все цифры даты до одного числа
-            let s = dateString.replace(/-/g, ''); // убираем тире 1990-01-01 -> 19900101
-            let sum = 0;
-            while (s.length > 1) {
-                sum = 0;
-                for (let i = 0; i < s.length; i++) sum += parseInt(s[i]);
-                s = sum.toString();
+            // Асцендент
+            let ascTxt = "Тайный";
+            if (!data.unknown) {
+                const h = parseInt(data.time.split(':')[0]);
+                let aIdx = sIdx + Math.floor((h - 6) / 2);
+                while(aIdx > 12) aIdx -= 12; while(aIdx < 1) aIdx += 12;
+                ascTxt = signs[aIdx];
             }
-            return sum; // Возвращает число от 1 до 9
+
+            profile.sun = signs[sIdx];
+            profile.asc = ascTxt;
+            profile.moon = signs[mIdx];
+            
+            document.getElementById('sunSign').innerText = profile.sun;
+            document.getElementById('ascSign').innerText = profile.asc;
+            document.getElementById('moonSign').innerText = profile.moon;
+            
+            // Переключение на первый таб
+            switchTab('ball', document.querySelectorAll('.nav-item')[0]);
+        }
+
+        // --- ТАБЫ ---
+        function switchTab(tab, el) {
+            currentTab = tab;
+            // UI кнопок
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            if(el) el.classList.add('active');
+            
+            // Переключение экранов
+            document.getElementById('ball-tab').style.display = (tab === 'ball') ? 'flex' : 'none';
+            document.getElementById('tarot-tab').style.display = (tab === 'tarot') ? 'flex' : 'none';
+            
+            // Сброс кнопки поделиться
+            document.getElementById('share-btn').style.display = 'none';
         }
 
         // --- ЛОГИКА ШАРА ---
-        
-        let isProcessing = false;
+        function setCategory(cat, el) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('share-btn').style.display = 'none';
+            document.getElementById('answerText').style.opacity = 0;
+        }
 
-        function askUniverse() {
-            if (isProcessing) return;
-            isProcessing = true;
-
-            const ball = document.getElementById('magicBall');
-            const text = document.getElementById('answerText');
-
-            // Анимация
-            text.style.opacity = 0;
-            ball.classList.add('shake');
+        let ballShake = false;
+        function askBall() {
+            if (ballShake) return;
+            ballShake = true;
+            document.getElementById('share-btn').style.display = 'none';
+            const b = document.getElementById('magicBall');
+            const t = document.getElementById('answerText');
+            t.style.opacity = 0;
+            b.style.animation = 'shake 0.5s'; // Простой shake
             window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
 
             setTimeout(() => {
-                // ФОРМУЛА: (День года + Число Судьбы) * Случайность
-                // Это значит, что для людей с разным числом судьбы в один день 
-                // удача будет работать по-разному.
-                
-                const today = new Date();
-                const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
-                
-                // Магия: используем число судьбы как "вес" для случайности
-                const magicIndex = Math.floor(Math.random() * answers.length);
-                
-                // Здесь можно усложнять. Например, если (dayOfYear + lifePath) четное -> даем ответ позитивнее
-                // Но пока оставим чистый рандом для веселья
-                
-                text.innerText = answers[magicIndex];
-                text.style.opacity = 1;
-                ball.classList.remove('shake');
-                isProcessing = false;
-            }, 1000); // Думает 1 секунду
+                const opts = answersDB[currentCategory];
+                currentAnswer = opts[Math.floor(Math.random() * opts.length)];
+                t.innerText = currentAnswer;
+                t.style.opacity = 1;
+                b.style.animation = 'none';
+                ballShake = false;
+                document.getElementById('share-btn').style.display = 'flex';
+            }, 500);
+        }
+
+        // --- ЛОГИКА ТАРО ---
+        let cardFlipped = false;
+        function flipCard() {
+            if (cardFlipped) {
+                // Если уже перевернута, сбрасываем (новая карта)
+                document.getElementById('tarotCard').classList.remove('is-flipped');
+                document.getElementById('share-btn').style.display = 'none';
+                cardFlipped = false;
+                return;
+            }
+            
+            // Выбираем случайную карту
+            const rnd = Math.floor(Math.random() * tarotDeck.length);
+            currentCard = tarotDeck[rnd];
+            
+            // Заполняем данные (пока карта рубашкой вверх)
+            document.getElementById('cardIcon').innerText = currentCard.i;
+            document.getElementById('cardTitle').innerText = currentCard.n;
+            document.getElementById('cardDesc').innerText = currentCard.d;
+
+            // Переворачиваем
+            document.getElementById('tarotCard').classList.add('is-flipped');
+            window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
+            cardFlipped = true;
+            
+            setTimeout(() => {
+                 document.getElementById('share-btn').style.display = 'flex';
+            }, 600);
+        }
+
+        // --- ПОДЕЛИТЬСЯ ---
+        function shareResult() {
+            let txt = '';
+            if (currentTab === 'ball') {
+                txt = `🔮 Мой вопрос шару: ${currentAnswer}\n\n(☀️${profile.sun} ⬆️${profile.asc})`;
+            } else {
+                txt = `🃏 Моя карта дня: ${currentCard.i} ${currentCard.n}\n"${currentCard.d}"`;
+            }
+            
+            const url = `https://t.me/share/url?url=${encodeURIComponent(YOUR_BOT_LINK)}&text=${encodeURIComponent(txt)}`;
+            window.Telegram.WebApp.openTelegramLink(url);
+        }
+
+        function resetApp() {
+            localStorage.removeItem('natalDataUltimate');
+            location.reload();
         }
     </script>
 </body>
