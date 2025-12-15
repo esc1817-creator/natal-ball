@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Натальный Шар</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* --- ЭКРАН ВВОДА ДАТЫ --- */
+        #setup-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 320px;
+            box-sizing: border-box;
+        }
+
+        input[type="date"] {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #6a0dad;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 18px;
+            text-align: center;
+            width: 100%;
+            outline: none;
+            color-scheme: dark; /* Темный календарь для мобилок */
+        }
+
+        .save-btn {
+            background: linear-gradient(45deg, #6a0dad, #9b30ff);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(106, 13, 173, 0.4);
+        }
+
+        /* --- ЭКРАН ИГРЫ --- */
+        #game-screen { display: none; flex-direction: column; align-items: center; width: 100%; }
+
+        .profile-card {
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #dcdcdc;
+        }
+
+        .profile-card span { color: #e0b0ff; font-weight: bold; }
+
+        .ball {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle at 35% 35%, #4b0082, #000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(75, 0, 130, 0.5), inset 0 0 20px rgba(0,0,0,0.8);
+            position: relative;
+            cursor: pointer;
+            border: 1px solid #333;
+        }
+
+        /* Внутреннее окно с треугольником (классика 8-ball) */
+        .window {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle at 50% 50%, #1a0033, #000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 15px #000;
+            border: 2px solid #330066;
+        }
+
+        .answer {
+            color: #bfaaff;
+            font-size: 17px;
+            text-align: center;
+            padding: 10px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            text-shadow: 0 0 10px rgba(191, 170, 255, 0.5);
+            line-height: 1.4;
+        }
+
+        .reset-link {
+            margin-top: 30px;
+            color: #555;
+            text-decoration: underline;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .shake { animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both; }
+        
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="setup-screen">
+        <h2>Настройка профиля</h2>
+        <p style="color: #aaa; font-size: 14px;">Введите дату рождения для построения персональной карты прогнозов.</p>
+        <input type="date" id="birthDate">
+        <button class="save-btn" onclick="saveProfile()">Создать карту</button>
+    </div>
+
+    <div id="game-screen">
+        <div class="profile-card" id="profileInfo">
+            Загрузка...
+        </div>
+        
+        <div class="ball" id="magicBall" onclick="askUniverse()">
+            <div class="window">
+                <div class="answer" id="answerText">Концентрация...</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; font-size: 13px; color: #666;">
+            Нажмите на шар для ответа
+        </div>
+
+        <div class="reset-link" onclick="resetProfile()">Сбросить дату рождения</div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+
+        // Магические ответы
+        const answers = [
+            "Звезды говорят: Да", "Вселенная одобряет", "Энергия благоприятна", "Безусловно",
+            "Сейчас не время", "Меркурий против", "Нужно подождать", "Туманное будущее",
+            "Категорически нет", "Риск слишком велик", "Подумай дважды", "Звезды молчат",
+            "Ответ внутри тебя", "Влияние Луны сильно", "Действуй смело"
+        ];
+
+        // 1. Проверяем сохранение при старте
+        const storedDate = localStorage.getItem('birthDate');
+        if (storedDate) {
+            initGame(storedDate);
+        }
+
+        function saveProfile() {
+            const dateInput = document.getElementById('birthDate').value;
+            if (!dateInput) {
+                window.Telegram.WebApp.showAlert("Пожалуйста, выберите дату рождения");
+                return;
+            }
+            localStorage.setItem('birthDate', dateInput);
+            initGame(dateInput);
+        }
+
+        function initGame(dateString) {
+            // Скрываем ввод, показываем игру
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'flex';
+
+            const date = new Date(dateString);
+            const sign = getZodiacSign(date.getDate(), date.getMonth() + 1);
+            const lifePath = calculateLifePath(dateString);
+
+            // Выводим инфо пользователю
+            document.getElementById('profileInfo').innerHTML = 
+                `Знак: <span>${sign}</span> | Число судьбы: <span>${lifePath}</span>`;
+            
+            // Сохраняем глобально для формулы
+            window.userParams = { lifePath, sign }; 
+        }
+
+        function resetProfile() {
+            localStorage.removeItem('birthDate');
+            location.reload();
+        }
+
+        // --- ЛОГИКА АСТРОЛОГИИ ---
+        
+        function getZodiacSign(day, month) {
+            const zodiac = ["", "Козерог", "Водолей", "Рыбы", "Овен", "Телец", "Близнецы", "Рак", "Лев", "Дева", "Весы", "Скорпион", "Стрелец", "Козерог"];
+            const last_day = ["", 19, 18, 20, 19, 20, 20, 22, 22, 22, 22, 21, 21, 19];
+            return (day > last_day[month]) ? zodiac[month + 1] : zodiac[month];
+        }
+
+        function calculateLifePath(dateString) {
+            // Простая нумерология: складываем все цифры даты до одного числа
+            let s = dateString.replace(/-/g, ''); // убираем тире 1990-01-01 -> 19900101
+            let sum = 0;
+            while (s.length > 1) {
+                sum = 0;
+                for (let i = 0; i < s.length; i++) sum += parseInt(s[i]);
+                s = sum.toString();
+            }
+            return sum; // Возвращает число от 1 до 9
+        }
+
+        // --- ЛОГИКА ШАРА ---
+        
+        let isProcessing = false;
+
+        function askUniverse() {
+            if (isProcessing) return;
+            isProcessing = true;
+
+            const ball = document.getElementById('magicBall');
+            const text = document.getElementById('answerText');
+
+            // Анимация
+            text.style.opacity = 0;
+            ball.classList.add('shake');
+            window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+
+            setTimeout(() => {
+                // ФОРМУЛА: (День года + Число Судьбы) * Случайность
+                // Это значит, что для людей с разным числом судьбы в один день 
+                // удача будет работать по-разному.
+                
+                const today = new Date();
+                const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+                
+                // Магия: используем число судьбы как "вес" для случайности
+                const magicIndex = Math.floor(Math.random() * answers.length);
+                
+                // Здесь можно усложнять. Например, если (dayOfYear + lifePath) четное -> даем ответ позитивнее
+                // Но пока оставим чистый рандом для веселья
+                
+                text.innerText = answers[magicIndex];
+                text.style.opacity = 1;
+                ball.classList.remove('shake');
+                isProcessing = false;
+            }, 1000); // Думает 1 секунду
+        }
+    </script>
+</body>
+</html>
