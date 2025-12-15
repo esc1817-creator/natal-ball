@@ -12,11 +12,12 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start; /* Изменено для скролла */
+            justify-content: flex-start;
             min-height: 100vh;
             margin: 0;
-            padding-bottom: 80px; /* Место для нижнего меню */
+            padding-bottom: 120px; /* Большой отступ снизу, чтобы меню не перекрывало контент */
             overflow-x: hidden;
+            overflow-y: auto; /* Разрешаем скролл */
             text-align: center;
             -webkit-tap-highlight-color: transparent;
             box-sizing: border-box;
@@ -26,132 +27,157 @@
         #setup-screen { 
             display: flex; flex-direction: column; justify-content: center;
             height: 100vh; width: 100%; max-width: 320px; padding: 20px; box-sizing: border-box; 
-            position: absolute; top: 0; z-index: 100; background: #1a1a2e;
+            position: fixed; top: 0; left: 0; z-index: 100; background: #1a1a2e;
         }
         
-        .input-group { margin-bottom: 15px; text-align: left; }
-        label { font-size: 13px; color: #aaa; margin-left: 5px; display: block; margin-bottom: 5px;}
+        .input-group { margin-bottom: 25px; text-align: left; }
+        label { font-size: 16px; color: #aaa; margin-left: 5px; display: block; margin-bottom: 8px;}
         
         input[type="date"], input[type="time"] {
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid #9932cc;
-            color: white;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 16px;
-            width: 100%;
-            box-sizing: border-box;
-            color-scheme: dark;
-            outline: none;
+            color: white; padding: 15px; border-radius: 15px;
+            font-size: 20px; width: 100%; box-sizing: border-box;
+            color-scheme: dark; outline: none;
         }
         input:disabled { opacity: 0.3; border-color: #555; }
 
-        .checkbox-container { display: flex; align-items: center; margin-bottom: 20px; cursor: pointer; }
+        .checkbox-container { display: flex; align-items: center; margin-bottom: 30px; cursor: pointer; }
         .custom-checkbox {
-            width: 20px; height: 20px; border: 2px solid #9932cc; border-radius: 6px;
-            margin-right: 10px; display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; border: 2px solid #9932cc; border-radius: 8px;
+            margin-right: 15px; display: flex; align-items: center; justify-content: center;
         }
         #unknownTime { display: none; }
         #unknownTime:checked + .checkbox-container .custom-checkbox { background: #9932cc; }
-        #unknownTime:checked + .checkbox-container .custom-checkbox::after { content: '✔'; font-size: 14px; }
+        #unknownTime:checked + .checkbox-container .custom-checkbox::after { content: '✔'; font-size: 20px; }
 
         .btn {
             background: linear-gradient(45deg, #9932cc, #ff00cc);
-            border: none; color: white; padding: 15px; border-radius: 25px;
-            font-size: 16px; font-weight: bold; cursor: pointer; width: 100%;
-            box-shadow: 0 4px 15px rgba(153, 50, 204, 0.4);
+            border: none; color: white; padding: 20px; border-radius: 30px;
+            font-size: 20px; font-weight: bold; cursor: pointer; width: 100%;
+            box-shadow: 0 4px 20px rgba(153, 50, 204, 0.5);
         }
 
         /* --- ОБЩИЕ ЭЛЕМЕНТЫ --- */
-        .main-content { display: none; width: 100%; max-width: 400px; flex-direction: column; align-items: center; padding-top: 20px; }
+        .main-content { display: none; width: 100%; max-width: 420px; flex-direction: column; align-items: center; padding-top: 15px; }
         
+        /* 🔥 ПАСПОРТ (ВЕРХНЯЯ СТРОКА) 🔥 */
         .natal-card {
-            background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(153, 50, 204, 0.3);
-            border-radius: 15px; padding: 10px 5px; display: flex; justify-content: space-around;
-            width: 90%; margin-bottom: 15px; backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.4); border: 2px solid rgba(153, 50, 204, 0.4);
+            border-radius: 25px; padding: 20px 10px; display: flex; justify-content: space-between;
+            width: 92%; margin-bottom: 25px; backdrop-filter: blur(10px);
         }
         .planet-box { display: flex; flex-direction: column; align-items: center; flex: 1; }
-        .planet-icon { font-size: 18px; }
-        .planet-name { font-size: 9px; color: #aaa; text-transform: uppercase; }
-        .zodiac-sign { font-size: 13px; font-weight: bold; color: #e0b0ff; white-space: nowrap;}
+        
+        /* Гигантские иконки планет */
+        .planet-icon { font-size: 45px; margin-bottom: 5px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.5)); }
+        .planet-name { font-size: 12px; color: #bbb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px;}
+        .zodiac-sign { font-size: 18px; font-weight: 800; color: #e0b0ff; white-space: nowrap; text-shadow: 0 0 10px rgba(224, 176, 255, 0.3);}
 
         /* --- ВКЛАДКА 1: ШАР --- */
         #ball-tab { display: none; width: 100%; flex-direction: column; align-items: center; }
         
-        .categories { display: flex; gap: 8px; overflow-x: auto; width: 95%; padding-bottom: 5px; margin-bottom: 10px; }
-        .categories::-webkit-scrollbar { display: none; }
-        .cat-btn {
-            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-            padding: 8px 14px; border-radius: 20px; font-size: 13px; color: #ddd; white-space: nowrap;
+        /* 🔥 КНОПКИ В СТОЛБИК 🔥 */
+        .categories { 
+            display: flex; flex-direction: column; gap: 12px; 
+            width: 92%; margin-bottom: 30px; 
         }
-        .cat-btn.active { background: #9932cc; border-color: #ff00cc; color: white; }
+        
+        .cat-btn {
+            background: rgba(255,255,255,0.08); 
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 18px 25px; 
+            border-radius: 20px; 
+            font-size: 18px; 
+            color: #eee; 
+            text-align: left; /* Текст слева */
+            display: flex;
+            align-items: center;
+            transition: transform 0.1s, background 0.2s;
+        }
+        .cat-icon-span { margin-right: 15px; font-size: 24px; min-width: 30px; text-align: center;}
+        
+        .cat-btn:active { transform: scale(0.98); background: rgba(255,255,255,0.15); }
+        
+        /* Активная кнопка - яркая */
+        .cat-btn.active { 
+            background: linear-gradient(90deg, #9932cc 0%, #6400aa 100%); 
+            border-color: #ff00cc; 
+            color: white; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(153, 50, 204, 0.3);
+            transform: scale(1.02);
+        }
 
-        .ball-container { position: relative; width: 260px; height: 260px; margin: 10px 0; }
+        /* Шар ниже кнопок */
+        .ball-container { position: relative; width: 300px; height: 300px; margin: 10px 0 20px 0; }
         .ball {
-            width: 100%; height: 100%; background: radial-gradient(circle at 35% 35%, #4b0082, #000);
+            width: 100%; height: 100%; background: radial-gradient(circle at 35% 35%, #5e2a84, #000);
             border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 40px rgba(75, 0, 130, 0.5); cursor: pointer; border: 1px solid #444;
+            box-shadow: 0 0 60px rgba(94, 42, 132, 0.6); cursor: pointer; border: 1px solid #555;
         }
         .window {
-            width: 130px; height: 130px; background: radial-gradient(circle at 50% 50%, #200040, #000);
-            border-radius: 50%; border: 3px solid #5a1e96; display: flex; align-items: center; justify-content: center;
+            width: 150px; height: 150px; background: radial-gradient(circle at 50% 50%, #2e003e, #000);
+            border-radius: 50%; border: 5px solid #6a0dad; display: flex; align-items: center; justify-content: center;
         }
         .answer {
-            color: #e0b0ff; font-size: 15px; padding: 5px; font-weight: 600;
-            opacity: 0; transition: opacity 0.5s; text-shadow: 0 0 10px #e0b0ff;
+            color: #e0b0ff; font-size: 20px; padding: 10px; font-weight: 700;
+            opacity: 0; transition: opacity 0.5s; text-shadow: 0 0 15px #e0b0ff; line-height: 1.3;
         }
 
         /* --- ВКЛАДКА 2: ТАРО --- */
         #tarot-tab { display: none; width: 100%; flex-direction: column; align-items: center; }
         
-        .tarot-scene { width: 220px; height: 340px; perspective: 600px; margin: 20px 0; cursor: pointer; }
+        .tarot-scene { width: 280px; height: 420px; perspective: 800px; margin: 20px 0; cursor: pointer; }
         .card {
             width: 100%; height: 100%; position: relative; transition: transform 0.8s;
-            transform-style: preserve-3d; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            transform-style: preserve-3d; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.7);
         }
         .card.is-flipped { transform: rotateY(180deg); }
         .card-face {
             position: absolute; width: 100%; height: 100%;
             -webkit-backface-visibility: hidden; backface-visibility: hidden;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            border-radius: 15px; border: 2px solid #bfaaff;
+            border-radius: 25px; border: 3px solid #bfaaff;
         }
         .card-front {
             background: linear-gradient(135deg, #2a0845 0%, #6441A5 100%);
-            /* Узор рубашки */
-            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 10px, transparent 10px, transparent 20px);
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 15px, transparent 15px, transparent 30px);
         }
         .card-back {
-            background: #1a0b2e; transform: rotateY(180deg); padding: 10px; box-sizing: border-box;
-            border: 2px solid #ffd700;
+            background: #1a0b2e; transform: rotateY(180deg); padding: 20px; box-sizing: border-box;
+            border: 3px solid #ffd700;
         }
-        .card-icon { font-size: 80px; margin-bottom: 20px; }
-        .card-title { font-size: 20px; font-weight: bold; color: #ffd700; margin-bottom: 10px; text-transform: uppercase; }
-        .card-desc { font-size: 14px; color: #ddd; line-height: 1.4; }
+        .card-icon { font-size: 100px; margin-bottom: 25px; }
+        .card-title { font-size: 28px; font-weight: bold; color: #ffd700; margin-bottom: 20px; text-transform: uppercase; }
+        .card-desc { font-size: 17px; color: #ddd; line-height: 1.5; font-weight: 500;}
 
-        /* --- НИЖНЕЕ МЕНЮ --- */
+        /* --- НИЖНЕЕ МЕНЮ (МЕГА) --- */
         .bottom-nav {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-            width: 90%; max-width: 350px; height: 60px;
-            background: rgba(20, 20, 30, 0.9); backdrop-filter: blur(10px);
-            border-radius: 30px; display: flex; justify-content: space-around; align-items: center;
-            border: 1px solid rgba(255,255,255,0.1); z-index: 50;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            width: 94%; max-width: 400px; height: 85px; /* Очень высокое */
+            background: rgba(25, 25, 40, 0.98); backdrop-filter: blur(20px);
+            border-radius: 45px; display: flex; justify-content: space-around; align-items: center;
+            border: 1px solid rgba(255,255,255,0.2); z-index: 50;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
         }
         .nav-item {
-            color: #888; font-size: 12px; display: flex; flex-direction: column; align-items: center;
+            color: #666; font-size: 14px; display: flex; flex-direction: column; align-items: center;
             cursor: pointer; transition: 0.2s; width: 50%;
+            padding-top: 5px; font-weight: 600;
         }
-        .nav-icon { font-size: 24px; margin-bottom: 2px; }
-        .nav-item.active { color: #e0b0ff; transform: scale(1.1); }
+        .nav-icon { font-size: 38px; margin-bottom: 4px; transition: transform 0.2s; }
+        .nav-item.active { color: #e0b0ff; }
+        .nav-item.active .nav-icon { transform: scale(1.2); text-shadow: 0 0 20px rgba(224, 176, 255, 0.8); }
 
+        /* КНОПКА ПОДЕЛИТЬСЯ */
         #share-btn {
-            background: #2ea6ff; color: white; border: none; padding: 12px 24px;
-            border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer;
-            display: none; align-items: center; gap: 8px; margin-top: 15px;
+            background: #2ea6ff; color: white; border: none; padding: 18px 30px; width: 90%;
+            border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer;
+            display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(46, 166, 255, 0.4);
             animation: fadeIn 0.5s;
         }
-        .reset-link { margin-top: 25px; font-size: 12px; color: #555; text-decoration: underline; cursor: pointer; }
+        .reset-link { margin-top: 40px; font-size: 14px; color: #666; text-decoration: underline; cursor: pointer; padding-bottom: 20px; }
 
         @keyframes shake { 0% {transform: translate(1px, 1px) rotate(0deg);} 100% {transform: translate(0, 0) rotate(0);} }
         @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
@@ -172,9 +198,9 @@
         <input type="checkbox" id="unknownTime" onchange="toggleTimeInput()">
         <label for="unknownTime" class="checkbox-container">
             <div class="custom-checkbox"></div>
-            <span style="font-size: 14px; color: #ddd;">Не знаю время</span>
+            <span style="font-size: 16px; color: #ddd;">Не знаю время</span>
         </label>
-        <button class="btn" onclick="saveProfile()">Войти в астрал</button>
+        <button class="btn" onclick="saveProfile()">Запустить Космос</button>
     </div>
 
     <div class="main-content" id="main-app">
@@ -186,28 +212,40 @@
         </div>
 
         <div id="ball-tab">
+            
             <div class="categories">
-                <div class="cat-btn active" onclick="setCategory('general', this)">🔮 Судьба</div>
-                <div class="cat-btn" onclick="setCategory('love', this)">💘 Любовь</div>
-                <div class="cat-btn" onclick="setCategory('money', this)">💸 Деньги</div>
-                <div class="cat-btn" onclick="setCategory('work', this)">💼 Работа</div>
-                <div class="cat-btn" onclick="setCategory('dumb', this)">🤪 Хрень</div>
+                <div class="cat-btn active" onclick="setCategory('general', this)">
+                    <span class="cat-icon-span">🔮</span> Судьба / Общее
+                </div>
+                <div class="cat-btn" onclick="setCategory('love', this)">
+                    <span class="cat-icon-span">❤️</span> Любовь
+                </div>
+                <div class="cat-btn" onclick="setCategory('money', this)">
+                    <span class="cat-icon-span">💸</span> Деньги
+                </div>
+                <div class="cat-btn" onclick="setCategory('work', this)">
+                    <span class="cat-icon-span">💼</span> Работа / Бизнес
+                </div>
+                <div class="cat-btn" onclick="setCategory('dumb', this)">
+                    <span class="cat-icon-span">🤪</span> Всякая хрень
+                </div>
             </div>
 
             <div class="ball-container" onclick="askBall()">
                 <div class="ball" id="magicBall">
-                    <div class="window"><div class="answer" id="answerText">Коснись<br>шара</div></div>
+                    <div class="window"><div class="answer" id="answerText">Жми<br>Сюда</div></div>
                 </div>
             </div>
-            <div style="font-size:12px; color:#666; margin-top:5px">Тапни чтобы узнать ответ</div>
+            
+            <div style="font-size:14px; color:#666; margin-bottom: 10px;">👇 Нажми на шар, чтобы получить ответ</div>
         </div>
 
         <div id="tarot-tab">
-            <div style="font-size:16px; margin-bottom:10px; color:#e0b0ff;">🃏 Карта Дня</div>
+            <div style="font-size:24px; margin-bottom:15px; color:#e0b0ff; font-weight:800;">🃏 Карта Дня</div>
             <div class="tarot-scene" onclick="flipCard()">
                 <div class="card" id="tarotCard">
                     <div class="card-face card-front">
-                        <div style="font-size:40px;">🔮</div>
+                        <div style="font-size:60px;">🔮</div>
                     </div>
                     <div class="card-face card-back">
                         <div class="card-icon" id="cardIcon">🤡</div>
@@ -216,12 +254,12 @@
                     </div>
                 </div>
             </div>
-            <div style="font-size:12px; color:#666;">Нажми на карту</div>
+            <div style="font-size:14px; color:#666;">Нажми на карту</div>
         </div>
 
-        <button id="share-btn" onclick="shareResult()">📢 Поделиться</button>
+        <button id="share-btn" onclick="shareResult()">📢 Поделиться ответом</button>
 
-        <div class="reset-link" onclick="resetApp()">Сброс настроек</div>
+        <div class="reset-link" onclick="resetApp()">Сбросить профиль</div>
     </div>
 
     <div class="bottom-nav" id="bottomNav" style="display:none;">
@@ -231,7 +269,7 @@
         </div>
         <div class="nav-item" onclick="switchTab('tarot', this)">
             <div class="nav-icon">🃏</div>
-            <div>Карта дня</div>
+            <div>Карта</div>
         </div>
     </div>
 
@@ -240,50 +278,64 @@
         window.Telegram.WebApp.ready();
         window.Telegram.WebApp.expand();
 
-        // 🔥 ССЫЛКА НА БОТА 🔥
+        // 🔥🔥🔥 ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ !!! 🔥🔥🔥
         const YOUR_BOT_LINK = 'https://t.me/ZodiacNatalBall_bot'; 
 
-        // --- ДАННЫЕ ---
         const signs = ["Козерог", "Водолей", "Рыбы", "Овен", "Телец", "Близнецы", "Рак", "Лев", "Дева", "Весы", "Скорпион", "Стрелец", "Козерог"];
+        
+        // --- ОТВЕТЫ С ПЕРЦЕМ ---
         const answersDB = {
-            general: ["Да, конечно.", "Звезды говорят нет.", "Подумай еще.", "Всё получится.", "Рискни.", "Не сегодня.", "Жди знака.", "Инфа 100%."],
-            love: ["Сердце подскажет.", "Забудь его.", "Венера одобряет.", "Френдзона.", "Скоро встретишь.", "Это судьба.", "Сложно всё."],
-            money: ["К деньгам.", "Экономь.", "Жди прибыль.", "Купи лотерейный.", "Работай больше.", "Долги уйдут."],
-            work: ["Повышение близко.", "Отдохни.", "Напрягись.", "Успех в проекте.", "Коллеги помогут."],
-            dumb: ["404: Not Found.", "Ты серьезно?", "Мяу.", "Спроси маму.", "Погугли.", "Ой, всё."]
+            general: ["Звезды говорят: Да.", "Категорически нет.", "Подумай дважды.", "Удача на твоей стороне.", "Рискни.", "Не сегодня.", "Жди знака свыше.", "Инфа 100%."],
+            love: [
+                "Твой кот любит тебя больше.", 
+                "Он пишет бывшей.", 
+                "Только если заплатишь за ужин.", 
+                "Сердце говорит да, мозг орет нет.",
+                "Беги, глупец!", 
+                "Купидону сейчас не до тебя.",
+                "Сначала полюби себя.", 
+                "Венера в шоке от твоего вкуса.",
+                "Счастье близко (но не с ним).",
+                "Звезды советуют винишко.",
+                "Заведи собаку.",
+                "Любовь зла, а ты - супер."
+            ],
+            money: ["К деньгам.", "Экономь на кофе.", "Жди прибыль.", "Купи лотерейный.", "Работай больше.", "Долги уйдут, но не скоро.", "Богатство неизбежно."],
+            work: ["Повышение близко.", "Бери отпуск.", "Напрягись.", "Успех в проекте.", "Коллеги сплетничают.", "Стань блогером."],
+            dumb: ["404: Not Found.", "Ты серьезно?", "Мяу.", "Спроси маму.", "Погугли.", "Ой, всё.", "Шар устал.", "Хватит трясти."]
         };
+        
         const tarotDeck = [
-            {n:"Шут", i:"🤡", d:"Новое начало, невинность, спонтанность, свободный дух."},
-            {n:"Маг", i:"🧙‍♂️", d:"Сила воли, желание, созидание, проявление."},
-            {n:"Жрица", i:"📜", d:"Интуиция, подсознание, внутренний голос, тайна."},
-            {n:"Императрица", i:"👸", d:"Плодородие, женственность, красота, природа."},
-            {n:"Император", i:"👑", d:"Власть, структура, контроль, отцовство."},
-            {n:"Влюбленные", i:"💞", d:"Любовь, гармония, отношения, выбор ценностей."},
-            {n:"Колесница", i:"🎠", d:"Контроль, воля, успех, действие, решимость."},
-            {n:"Сила", i:"🦁", d:"Сила, мужество, терпение, контроль, сострадание."},
-            {n:"Отшельник", i:"🔦", d:"Поиск души, одиночество, внутреннее руководство."},
-            {n:"Колесо", i:"🎡", d:"Удача, карма, жизненные циклы, судьба, переломный момент."},
-            {n:"Справедливость", i:"⚖️", d:"Справедливость, правда, причина и следствие, закон."},
-            {n:"Повешенный", i:"🙃", d:"Пауза, сдача, отпускание, новые перспективы."},
-            {n:"Смерть", i:"💀", d:"Конец, начало, изменение, трансформация, переход."},
-            {n:"Умеренность", i:"🥛", d:"Баланс, умеренность, терпение, цель, смысл."},
-            {n:"Дьявол", i:"😈", d:"Тень, привязанность, зависимость, сексуальность, материализм."},
-            {n:"Башня", i:"🏰", d:"Внезапное изменение, потрясение, хаос, откровение."},
-            {n:"Звезда", i:"🌟", d:"Надежда, вера, цель, обновление, духовность."},
-            {n:"Луна", i:"🌙", d:"Иллюзия, страх, беспокойство, подсознание, интуиция."},
-            {n:"Солнце", i:"🌞", d:"Позитив, веселье, тепло, успех, жизненная сила."},
-            {n:"Суд", i:"🎺", d:"Суд, возрождение, внутренний зов, прощение."},
-            {n:"Мир", i:"🌍", d:"Завершение, интеграция, свершение, путешествие."}
+            {n:"Шут", i:"🤡", d:"Новое начало, глупость или смелость? Решать тебе."},
+            {n:"Маг", i:"🧙‍♂️", d:"У тебя есть все ресурсы. Действуй."},
+            {n:"Жрица", i:"📜", d:"Слушай интуицию, она умнее тебя."},
+            {n:"Императрица", i:"👸", d:"Творчество, красота и... возможно, дети?"},
+            {n:"Император", i:"👑", d:"Включи начальника. Нужна дисциплина."},
+            {n:"Влюбленные", i:"💞", d:"Выбор сердца. Или просто гормоны."},
+            {n:"Колесница", i:"🎠", d:"Только вперед, не тормози!"},
+            {n:"Сила", i:"🦁", d:"Ты справишься. Мягко, но твердо."},
+            {n:"Отшельник", i:"🔦", d:"Побудь один. Тебе полезно."},
+            {n:"Колесо", i:"🎡", d:"Сегодня повезет, завтра нет. Это жизнь."},
+            {n:"Справедливость", i:"⚖️", d:"Что посеешь, то и пожнешь. Карму не обманешь."},
+            {n:"Повешенный", i:"🙃", d:"Посмотри на проблему вверх ногами."},
+            {n:"Смерть", i:"💀", d:"Конец старого. Не бойся, это трансформация."},
+            {n:"Умеренность", i:"🥛", d:"Не перегибай палку. Ищи баланс."},
+            {n:"Дьявол", i:"😈", d:"Твои слабости управляют тобой. Осторожнее."},
+            {n:"Башня", i:"🏰", d:"Все рухнет, чтобы построить лучшее."},
+            {n:"Звезда", i:"🌟", d:"Надежда есть. Мечтай смелее."},
+            {n:"Луна", i:"🌙", d:"Всё не то, чем кажется. Остерегайся иллюзий."},
+            {n:"Солнце", i:"🌞", d:"Успех, радость и полная батарейка энергии!"},
+            {n:"Суд", i:"🎺", d:"Пришло время платить по счетам (или получать награду)."},
+            {n:"Мир", i:"🌍", d:"Хэппи-энд. Ты прошел уровень."}
         ];
 
         let profile = { sun: '', asc: '', moon: '' };
-        let currentTab = 'ball'; // ball или tarot
+        let currentTab = 'ball';
         let currentCategory = 'general';
         let currentAnswer = '';
         let currentCard = null;
 
-        // --- ИНИЦИАЛИЗАЦИЯ ---
-        const savedData = localStorage.getItem('natalDataUltimate');
+        const savedData = localStorage.getItem('natalDataBig');
         if (savedData) initApp(JSON.parse(savedData));
 
         function toggleTimeInput() {
@@ -299,7 +351,7 @@
             if (!u && !t) return window.Telegram.WebApp.showAlert("Нужно время!");
             
             const data = { date: d, time: t, unknown: u };
-            localStorage.setItem('natalDataUltimate', JSON.stringify(data));
+            localStorage.setItem('natalDataBig', JSON.stringify(data));
             initApp(data);
         }
 
@@ -308,21 +360,17 @@
             document.getElementById('main-app').style.display = 'flex';
             document.getElementById('bottomNav').style.display = 'flex';
             
-            // Расчет натальной карты
             const date = new Date(data.date);
             const day = date.getDate();
             const month = date.getMonth() + 1;
             
-            // Солнце
             const last_day = [0, 19, 18, 20, 19, 20, 20, 22, 22, 22, 22, 21, 21, 19];
             let sIdx = (day > last_day[month]) ? month + 1 : month;
             if (sIdx > 12) sIdx = 1;
             
-            // Луна (условно)
             let mIdx = (sIdx + Math.floor(day / 2.5)) % 12; 
             if (mIdx === 0) mIdx = 12;
 
-            // Асцендент
             let ascTxt = "Тайный";
             if (!data.unknown) {
                 const h = parseInt(data.time.split(':')[0]);
@@ -339,32 +387,28 @@
             document.getElementById('ascSign').innerText = profile.asc;
             document.getElementById('moonSign').innerText = profile.moon;
             
-            // Переключение на первый таб
-            switchTab('ball', document.querySelectorAll('.nav-item')[0]);
+            if(currentTab === 'ball') {
+                 switchTab('ball', document.querySelectorAll('.nav-item')[0]);
+            }
         }
 
-        // --- ТАБЫ ---
         function switchTab(tab, el) {
             currentTab = tab;
-            // UI кнопок
             document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
             if(el) el.classList.add('active');
-            
-            // Переключение экранов
             document.getElementById('ball-tab').style.display = (tab === 'ball') ? 'flex' : 'none';
             document.getElementById('tarot-tab').style.display = (tab === 'tarot') ? 'flex' : 'none';
-            
-            // Сброс кнопки поделиться
             document.getElementById('share-btn').style.display = 'none';
         }
 
-        // --- ЛОГИКА ШАРА ---
         function setCategory(cat, el) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
             el.classList.add('active');
             document.getElementById('share-btn').style.display = 'none';
             document.getElementById('answerText').style.opacity = 0;
+            // Прокрутка к шару для удобства
+            document.querySelector('.ball-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         let ballShake = false;
@@ -375,7 +419,7 @@
             const b = document.getElementById('magicBall');
             const t = document.getElementById('answerText');
             t.style.opacity = 0;
-            b.style.animation = 'shake 0.5s'; // Простой shake
+            b.style.animation = 'shake 0.5s'; 
             window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
 
             setTimeout(() => {
@@ -386,40 +430,36 @@
                 b.style.animation = 'none';
                 ballShake = false;
                 document.getElementById('share-btn').style.display = 'flex';
+                // Скролл к кнопке поделиться
+                document.getElementById('share-btn').scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, 500);
         }
 
-        // --- ЛОГИКА ТАРО ---
         let cardFlipped = false;
         function flipCard() {
             if (cardFlipped) {
-                // Если уже перевернута, сбрасываем (новая карта)
                 document.getElementById('tarotCard').classList.remove('is-flipped');
                 document.getElementById('share-btn').style.display = 'none';
                 cardFlipped = false;
                 return;
             }
-            
-            // Выбираем случайную карту
             const rnd = Math.floor(Math.random() * tarotDeck.length);
             currentCard = tarotDeck[rnd];
             
-            // Заполняем данные (пока карта рубашкой вверх)
             document.getElementById('cardIcon').innerText = currentCard.i;
             document.getElementById('cardTitle').innerText = currentCard.n;
             document.getElementById('cardDesc').innerText = currentCard.d;
 
-            // Переворачиваем
             document.getElementById('tarotCard').classList.add('is-flipped');
             window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
             cardFlipped = true;
             
             setTimeout(() => {
                  document.getElementById('share-btn').style.display = 'flex';
+                 document.getElementById('share-btn').scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, 600);
         }
 
-        // --- ПОДЕЛИТЬСЯ ---
         function shareResult() {
             let txt = '';
             if (currentTab === 'ball') {
@@ -427,13 +467,12 @@
             } else {
                 txt = `🃏 Моя карта дня: ${currentCard.i} ${currentCard.n}\n"${currentCard.d}"`;
             }
-            
             const url = `https://t.me/share/url?url=${encodeURIComponent(YOUR_BOT_LINK)}&text=${encodeURIComponent(txt)}`;
             window.Telegram.WebApp.openTelegramLink(url);
         }
 
         function resetApp() {
-            localStorage.removeItem('natalDataUltimate');
+            localStorage.removeItem('natalDataBig');
             location.reload();
         }
     </script>
