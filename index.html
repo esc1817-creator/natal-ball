@@ -15,18 +15,18 @@
             justify-content: flex-start;
             min-height: 100vh;
             margin: 0;
-            padding-bottom: 120px; /* Большой отступ снизу, чтобы меню не перекрывало контент */
+            padding-bottom: 120px;
             overflow-x: hidden;
-            overflow-y: auto; /* Разрешаем скролл */
+            overflow-y: auto;
             text-align: center;
             -webkit-tap-highlight-color: transparent;
             box-sizing: border-box;
         }
 
-        /* --- ВВОД ДАННЫХ --- */
+        /* --- ЭКРАН НАСТРОЙКИ --- */
         #setup-screen { 
             display: flex; flex-direction: column; justify-content: center;
-            height: 100vh; width: 100%; max-width: 320px; padding: 20px; box-sizing: border-box; 
+            height: 100vh; width: 100%; max-width: 340px; padding: 20px; box-sizing: border-box; 
             position: fixed; top: 0; left: 0; z-index: 100; background: #1a1a2e;
         }
         
@@ -58,26 +58,23 @@
             box-shadow: 0 4px 20px rgba(153, 50, 204, 0.5);
         }
 
-        /* --- ОБЩИЕ ЭЛЕМЕНТЫ --- */
+        /* --- ОСНОВНОЙ КОНТЕНТ --- */
         .main-content { display: none; width: 100%; max-width: 420px; flex-direction: column; align-items: center; padding-top: 15px; }
         
-        /* 🔥 ПАСПОРТ (ВЕРХНЯЯ СТРОКА) 🔥 */
+        /* ПАСПОРТ */
         .natal-card {
             background: rgba(0, 0, 0, 0.4); border: 2px solid rgba(153, 50, 204, 0.4);
             border-radius: 25px; padding: 20px 10px; display: flex; justify-content: space-between;
             width: 92%; margin-bottom: 25px; backdrop-filter: blur(10px);
         }
         .planet-box { display: flex; flex-direction: column; align-items: center; flex: 1; }
-        
-        /* Гигантские иконки планет */
         .planet-icon { font-size: 45px; margin-bottom: 5px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.5)); }
         .planet-name { font-size: 12px; color: #bbb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px;}
         .zodiac-sign { font-size: 18px; font-weight: 800; color: #e0b0ff; white-space: nowrap; text-shadow: 0 0 10px rgba(224, 176, 255, 0.3);}
 
-        /* --- ВКЛАДКА 1: ШАР --- */
+        /* ВКЛАДКА ШАР */
         #ball-tab { display: none; width: 100%; flex-direction: column; align-items: center; }
         
-        /* 🔥 КНОПКИ В СТОЛБИК 🔥 */
         .categories { 
             display: flex; flex-direction: column; gap: 12px; 
             width: 92%; margin-bottom: 30px; 
@@ -90,25 +87,18 @@
             border-radius: 20px; 
             font-size: 18px; 
             color: #eee; 
-            text-align: left; /* Текст слева */
-            display: flex;
-            align-items: center;
+            text-align: left; 
+            display: flex; align-items: center;
             transition: transform 0.1s, background 0.2s;
         }
         .cat-icon-span { margin-right: 15px; font-size: 24px; min-width: 30px; text-align: center;}
-        
         .cat-btn:active { transform: scale(0.98); background: rgba(255,255,255,0.15); }
-        
-        /* Активная кнопка - яркая */
         .cat-btn.active { 
             background: linear-gradient(90deg, #9932cc 0%, #6400aa 100%); 
-            border-color: #ff00cc; 
-            color: white; font-weight: bold;
-            box-shadow: 0 5px 15px rgba(153, 50, 204, 0.3);
-            transform: scale(1.02);
+            border-color: #ff00cc; color: white; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(153, 50, 204, 0.3); transform: scale(1.02);
         }
 
-        /* Шар ниже кнопок */
         .ball-container { position: relative; width: 300px; height: 300px; margin: 10px 0 20px 0; }
         .ball {
             width: 100%; height: 100%; background: radial-gradient(circle at 35% 35%, #5e2a84, #000);
@@ -120,13 +110,12 @@
             border-radius: 50%; border: 5px solid #6a0dad; display: flex; align-items: center; justify-content: center;
         }
         .answer {
-            color: #e0b0ff; font-size: 20px; padding: 10px; font-weight: 700;
+            color: #e0b0ff; font-size: 20px; padding: 15px; font-weight: 700;
             opacity: 0; transition: opacity 0.5s; text-shadow: 0 0 15px #e0b0ff; line-height: 1.3;
         }
 
-        /* --- ВКЛАДКА 2: ТАРО --- */
+        /* ВКЛАДКА ТАРО */
         #tarot-tab { display: none; width: 100%; flex-direction: column; align-items: center; }
-        
         .tarot-scene { width: 280px; height: 420px; perspective: 800px; margin: 20px 0; cursor: pointer; }
         .card {
             width: 100%; height: 100%; position: relative; transition: transform 0.8s;
@@ -151,10 +140,10 @@
         .card-title { font-size: 28px; font-weight: bold; color: #ffd700; margin-bottom: 20px; text-transform: uppercase; }
         .card-desc { font-size: 17px; color: #ddd; line-height: 1.5; font-weight: 500;}
 
-        /* --- НИЖНЕЕ МЕНЮ (МЕГА) --- */
+        /* НИЖНЕЕ МЕНЮ */
         .bottom-nav {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-            width: 94%; max-width: 400px; height: 85px; /* Очень высокое */
+            width: 94%; max-width: 400px; height: 85px;
             background: rgba(25, 25, 40, 0.98); backdrop-filter: blur(20px);
             border-radius: 45px; display: flex; justify-content: space-around; align-items: center;
             border: 1px solid rgba(255,255,255,0.2); z-index: 50;
@@ -162,20 +151,17 @@
         }
         .nav-item {
             color: #666; font-size: 14px; display: flex; flex-direction: column; align-items: center;
-            cursor: pointer; transition: 0.2s; width: 50%;
-            padding-top: 5px; font-weight: 600;
+            cursor: pointer; transition: 0.2s; width: 50%; padding-top: 5px; font-weight: 600;
         }
         .nav-icon { font-size: 38px; margin-bottom: 4px; transition: transform 0.2s; }
         .nav-item.active { color: #e0b0ff; }
         .nav-item.active .nav-icon { transform: scale(1.2); text-shadow: 0 0 20px rgba(224, 176, 255, 0.8); }
 
-        /* КНОПКА ПОДЕЛИТЬСЯ */
         #share-btn {
             background: #2ea6ff; color: white; border: none; padding: 18px 30px; width: 90%;
             border-radius: 30px; font-size: 18px; font-weight: bold; cursor: pointer;
             display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 20px;
-            box-shadow: 0 8px 25px rgba(46, 166, 255, 0.4);
-            animation: fadeIn 0.5s;
+            box-shadow: 0 8px 25px rgba(46, 166, 255, 0.4); animation: fadeIn 0.5s;
         }
         .reset-link { margin-top: 40px; font-size: 14px; color: #666; text-decoration: underline; cursor: pointer; padding-bottom: 20px; }
 
@@ -212,7 +198,6 @@
         </div>
 
         <div id="ball-tab">
-            
             <div class="categories">
                 <div class="cat-btn active" onclick="setCategory('general', this)">
                     <span class="cat-icon-span">🔮</span> Судьба / Общее
@@ -278,31 +263,84 @@
         window.Telegram.WebApp.ready();
         window.Telegram.WebApp.expand();
 
-        // 🔥🔥🔥 ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ !!! 🔥🔥🔥
+        // 🔥🔥🔥 ОБЯЗАТЕЛЬНО ВСТАВЬТЕ СЮДА СВОЮ ССЫЛКУ 🔥🔥🔥
         const YOUR_BOT_LINK = 'https://t.me/ZodiacNatalBall_bot'; 
 
         const signs = ["Козерог", "Водолей", "Рыбы", "Овен", "Телец", "Близнецы", "Рак", "Лев", "Дева", "Весы", "Скорпион", "Стрелец", "Козерог"];
         
-        // --- ОТВЕТЫ С ПЕРЦЕМ ---
+        // --- ОГРОМНАЯ БАЗА ОТВЕТОВ ---
         const answersDB = {
-            general: ["Звезды говорят: Да.", "Категорически нет.", "Подумай дважды.", "Удача на твоей стороне.", "Рискни.", "Не сегодня.", "Жди знака свыше.", "Инфа 100%."],
-            love: [
-                "Твой кот любит тебя больше.", 
-                "Он пишет бывшей.", 
-                "Только если заплатишь за ужин.", 
-                "Сердце говорит да, мозг орет нет.",
-                "Беги, глупец!", 
-                "Купидону сейчас не до тебя.",
-                "Сначала полюби себя.", 
-                "Венера в шоке от твоего вкуса.",
-                "Счастье близко (но не с ним).",
-                "Звезды советуют винишко.",
-                "Заведи собаку.",
-                "Любовь зла, а ты - супер."
+            general: [
+                "Звезды говорят: Да.", "Категорически нет.", "Подумай дважды.", "Удача на твоей стороне.", 
+                "Рискни.", "Не сегодня.", "Жди знака свыше.", "Инфа 100%.", "Абсолютно точно.", 
+                "Звезды сомневаются.", "Спроси позже.", "Сейчас не лучшее время.", "Действуй решительно!", 
+                "Даже не думай.", "Вселенная одобряет.", "Меркурий против.", "Забудь об этом.", 
+                "Перспективы туманны.", "Все сложится само.", "Тебе это не нужно.", "Однозначно да.", 
+                "Шансы 50/50.", "Слушай интуицию.", "Не торопи события.", "Будь осторожнее.", 
+                "Успех гарантирован.", "Жди сюрприза.", "Ответ внутри тебя.", "Посоветуйся с друзьями.", 
+                "Карма на твоей стороне.", "Лучше не рисковать.", "Иди до конца.", "Побереги силы.", 
+                "Это судьба.", "Звезды молчат.", "Никаких сомнений.", "Все будет хорошо.", 
+                "Возможны препятствия.", "Верь в себя.", "Это ловушка.", "Смени план.", 
+                "Удача уже в пути.", "Просто сделай это.", "Не бойся.", "Подожди до завтра."
             ],
-            money: ["К деньгам.", "Экономь на кофе.", "Жди прибыль.", "Купи лотерейный.", "Работай больше.", "Долги уйдут, но не скоро.", "Богатство неизбежно."],
-            work: ["Повышение близко.", "Бери отпуск.", "Напрягись.", "Успех в проекте.", "Коллеги сплетничают.", "Стань блогером."],
-            dumb: ["404: Not Found.", "Ты серьезно?", "Мяу.", "Спроси маму.", "Погугли.", "Ой, всё.", "Шар устал.", "Хватит трясти."]
+            love: [
+                "Твой кот любит тебя больше.", "Он пишет бывшей.", "Только если заплатишь за ужин.", 
+                "Сердце говорит да, мозг орет нет.", "Беги, глупец!", "Купидону сейчас не до тебя.",
+                "Сначала полюби себя.", "Венера в шоке от твоего вкуса.", "Счастье близко (но не с ним).",
+                "Звезды советуют винишко.", "Заведи собаку.", "Любовь зла, а ты - супер.",
+                "Френдзона навсегда.", "Это твоя судьба.", "Жди звонка.", "Не отвечай ему.",
+                "Сходи на свидание.", "Он того не стоит.", "Идеальная пара.", "Все сложно.",
+                "Страсть и огонь!", "Скука смертная.", "Ищи среди друзей.", "Не упусти шанс.",
+                "Ревность все испортит.", "Доверься чувствам.", "Проверь его телефон (шутка).",
+                "Скоро свадьба.", "Отношения без обязательств.", "Курортный роман.",
+                "Вернись к бывшему (нет).", "Ты заслуживаешь лучшего.", "Он думает о тебе.",
+                "Разбитое сердце.", "Новая любовь на пороге.", "Служебный роман.",
+                "Не торопись.", "Будь загадкой.", "Сними розовые очки.", "Любовь с первого взгляда.",
+                "Он альфонс.", "Она меркантильна.", "Чистая любовь.", "Просто секс.",
+                "Кармическая связь.", "Родственные души."
+            ],
+            money: [
+                "К деньгам.", "Экономь на кофе.", "Жди прибыль.", "Купи лотерейный.", 
+                "Работай больше.", "Долги уйдут, но не скоро.", "Богатство неизбежно.",
+                "Не давай в долг.", "Деньги любят тишину.", "Инвестируй в гречку.",
+                "Потрать все на себя.", "Финансовая дыра.", "Найдешь сотку на улице.",
+                "Премия близко.", "Денежный поток открыт.", "Береги кошелек.",
+                "Удачная покупка.", "Не бери кредит.", "Продай ненужное.", "Вложи в образование.",
+                "Биткоин упадет.", "Биткоин вырастет.", "Зарплата не скоро.", "Начальник жадина.",
+                "Открой бизнес.", "Стань банкротом (шутка).", "Деньги - зло (отдай мне).",
+                "Золотой дождь.", "Нищета не порок.", "Купи акции.", "Не трать на ерунду.",
+                "Спонсор уже ищет тебя.", "Наследство от бабушки.", "Выгодная сделка.",
+                "Финансовый успех.", "Крупный выигрыш.", "Денег нет, но вы держитесь.",
+                "Попроси прибавку.", "Смени работу.", "Копи на мечту.", "Инфляция съест все.",
+                "Купи доллары.", "Живи одним днем.", "Финансовая грамотность - сила."
+            ],
+            work: [
+                "Повышение близко.", "Бери отпуск.", "Напрягись.", "Успех в проекте.", 
+                "Коллеги сплетничают.", "Стань блогером.", "Начальник следит.", 
+                "Делегируй это стажеру.", "Не отсвечивай.", "Уволься красиво.",
+                "Ищи новую работу.", "Офисный планктон.", "Карьерный рост.",
+                "Тяжелый проект.", "Легкие деньги.", "Командировка.", "Служебный роман.",
+                "Подсидят.", "Ты незаменим.", "Пятница скоро.", "Работай, солнце еще высоко.",
+                "Выгорание.", "Творческий кризис.", "Гениальная идея.", "Стартап взлетит.",
+                "Конкуренты не дремлют.", "Премия будет.", "Штраф.", "Опоздаешь.",
+                "Важная встреча.", "Провал.", "Триумф.", "Смени профессию.",
+                "Учи английский.", "Работа не волк.", "Трудоголизм лечится.",
+                "Отдохни, ты устал.", "Срочный дедлайн.", "Все получится.", "Будь лидером.",
+                "Не спорь с боссом.", "Прояви инициативу.", "Попроси помощи."
+            ],
+            dumb: [
+                "404: Not Found.", "Ты серьезно?", "Мяу.", "Спроси маму.", "Погугли.", 
+                "Ой, всё.", "Шар устал.", "Хватит трясти.", "Ответ платный.",
+                "Я шар, а не гугл.", "Звезды фейспалмят.", "Да.", "Нет.", "Возможно.",
+                "Кря.", "Гав.", "Псс, парень...", "Выключи и включи.", "Синий экран смерти.",
+                "Загрузка...", "Ошибка 503.", "Ты кто?", "Отстань.", "Поспи.",
+                "Съешь еще этих мягких французских булок.", "Превед медвед.",
+                "Лол.", "Кек.", "Азаза.", "Ну такое.", "Я в домике.", "Вжух и ты...",
+                "Магия вне Хогвартса.", "Зима близко.", "Где детонатор?",
+                "Люк, я твой отец.", "Бесконечность не предел.", "Хьюстон, у нас проблемы.",
+                "А ты настойчивый.", "Может лучше поработать?", "Скучно.", "Весело.",
+                "Не знаю.", "Спроси у Алисы."
+            ]
         };
         
         const tarotDeck = [
@@ -335,7 +373,7 @@
         let currentAnswer = '';
         let currentCard = null;
 
-        const savedData = localStorage.getItem('natalDataBig');
+        const savedData = localStorage.getItem('natalDataUltimate2');
         if (savedData) initApp(JSON.parse(savedData));
 
         function toggleTimeInput() {
@@ -351,7 +389,7 @@
             if (!u && !t) return window.Telegram.WebApp.showAlert("Нужно время!");
             
             const data = { date: d, time: t, unknown: u };
-            localStorage.setItem('natalDataBig', JSON.stringify(data));
+            localStorage.setItem('natalDataUltimate2', JSON.stringify(data));
             initApp(data);
         }
 
@@ -407,7 +445,6 @@
             el.classList.add('active');
             document.getElementById('share-btn').style.display = 'none';
             document.getElementById('answerText').style.opacity = 0;
-            // Прокрутка к шару для удобства
             document.querySelector('.ball-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
@@ -430,7 +467,6 @@
                 b.style.animation = 'none';
                 ballShake = false;
                 document.getElementById('share-btn').style.display = 'flex';
-                // Скролл к кнопке поделиться
                 document.getElementById('share-btn').scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, 500);
         }
@@ -462,17 +498,41 @@
 
         function shareResult() {
             let txt = '';
+            
             if (currentTab === 'ball') {
-                txt = `🔮 Мой вопрос шару: ${currentAnswer}\n\n(☀️${profile.sun} ⬆️${profile.asc})`;
+                const topicNames = {
+                    general: 'Судьбу',
+                    love: 'Любовь',
+                    money: 'Деньги',
+                    work: 'Работу',
+                    dumb: 'Всякую хрень'
+                };
+                const topic = topicNames[currentCategory] || 'Судьбу';
+
+                const intros = [
+                    "⚡️ Шар рубит правду:", "🗿 Шар выдал базу:", "🔮 Астральный вердикт:",
+                    "🤫 Звезды проболтались:", "👀 Суровая реальность:", "✨ Вселенная шепчет:",
+                    "🔥 Честный ответ:"
+                ];
+                const randomIntro = intros[Math.floor(Math.random() * intros.length)];
+
+                txt = `❓ Спросил про ${topic}\n${randomIntro} "${currentAnswer}"\n\n(☀️${profile.sun} ⬆️${profile.asc})`;
+            
             } else {
                 txt = `🃏 Моя карта дня: ${currentCard.i} ${currentCard.n}\n"${currentCard.d}"`;
             }
-            const url = `https://t.me/share/url?url=${encodeURIComponent(YOUR_BOT_LINK)}&text=${encodeURIComponent(txt)}`;
-            window.Telegram.WebApp.openTelegramLink(url);
+            
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(YOUR_BOT_LINK)}&text=${encodeURIComponent(txt)}`;
+            
+            try {
+                window.Telegram.WebApp.openTelegramLink(shareUrl);
+            } catch (e) {
+                window.open(shareUrl, '_blank');
+            }
         }
 
         function resetApp() {
-            localStorage.removeItem('natalDataBig');
+            localStorage.removeItem('natalDataUltimate2');
             location.reload();
         }
     </script>
